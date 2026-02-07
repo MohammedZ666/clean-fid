@@ -738,6 +738,7 @@ def compute_kid(
     num_gen: int = 50_000,
     z_dim: int = 512,
     verbose: bool = True,
+    custom_fn_resize: Optional[Callable] = None,
     use_dataparallel: bool = True,
 ) -> float:
     """
@@ -783,6 +784,7 @@ def compute_kid(
             batch_size=batch_size,
             device=device,
             mode=mode,
+            custom_fn_resize=custom_fn_resize,
             description=f"KID {fbname1} : ",
             verbose=verbose,
         )
@@ -795,6 +797,7 @@ def compute_kid(
             batch_size=batch_size,
             device=device,
             mode=mode,
+            custom_fn_resize=custom_fn_resize,
             description=f"KID {fbname2} : ",
             verbose=verbose,
         )
